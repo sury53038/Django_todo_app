@@ -196,11 +196,18 @@
             border-radius: 5px;
 }
     </style>
+    
 </head>
 <body>
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }}</p>
+        <a href="{% url 'logout' %}">Logout</a>
+    {% endif %}
     <div class="todo-container">
         <h1>Tasks</h1>
-
+        <a href="{% url "signup" %}">Signup</a>
+        <a href="{% url "login" %}">Login</a>
+        <a href="{% url "logout" %}">Logout</a>
         {% if messages %}
             {% for message in messages %}
                 <div class="message">
